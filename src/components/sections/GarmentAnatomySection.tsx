@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ANATOMY_CALLOUTS, MACRO_DETAILS, buildWhatsAppUrl } from '../../data/brand';
 import { gsap } from '../../lib/motion';
 import { SectionStitchSeam } from '../stitch/SectionStitchSeam';
-import { ArrowRightIcon } from '../ui/BrandIcons';
 
 interface PoloHotspot {
   id: string;
@@ -164,13 +163,12 @@ export function GarmentAnatomySection() {
             className="link-clean self-start text-sm text-[var(--ink-light)]/85 hover:text-white sm:self-auto"
           >
             <span>Consultar tecidos</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
           </a>
         </div>
 
         {/* Layout simétrico limpo: 2 specs à esquerda + Polo com pontos/tooltips + 2 specs à direita */}
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-          <div className="order-2 flex flex-col gap-9 lg:order-1 lg:col-span-3">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="order-2 flex flex-col gap-9 md:col-span-1 lg:order-1 lg:col-span-3">
             {leftItems.map((item) => (
               <div key={item.id} data-spec-left>
                 <h3 className="m-0 text-lg font-bold text-white">{item.title}</h3>
@@ -181,7 +179,7 @@ export function GarmentAnatomySection() {
             ))}
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-6">
+          <div className="order-1 md:col-span-2 lg:order-2 lg:col-span-6">
             <div
               data-polo-stage
               className="relative mx-auto aspect-square w-full max-w-[520px]"
@@ -275,7 +273,7 @@ export function GarmentAnatomySection() {
             </div>
           </div>
 
-          <div className="order-3 flex flex-col gap-9 lg:col-span-3">
+          <div className="order-3 flex flex-col gap-9 md:col-span-1 lg:col-span-3">
             {rightItems.map((item) => (
               <div key={item.id} data-spec-right>
                 <h3 className="m-0 text-lg font-bold text-white">{item.title}</h3>
@@ -288,7 +286,7 @@ export function GarmentAnatomySection() {
         </div>
 
         {/* Três closes reais abaixo */}
-        <div data-macro-grid className="mt-14 grid grid-cols-1 gap-7 md:mt-16 md:grid-cols-3">
+        <div data-macro-grid className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
           {MACRO_DETAILS.map((macro) => (
             <article key={macro.id} data-macro-card>
               <div className="aspect-[4/3] w-full overflow-hidden bg-[#0d0c0c]">

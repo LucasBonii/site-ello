@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { BRAND } from '../../data/brand';
-import { ArrowRightIcon } from '../ui/BrandIcons';
 
 export function AtelierManifestoSection() {
   return (
@@ -34,7 +33,6 @@ export function AtelierManifestoSection() {
               className="link-clean text-sm text-[var(--ink-dark)] hover:text-[var(--accent-action)]"
             >
               <span>Conheça o ateliê</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

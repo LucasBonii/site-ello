@@ -85,6 +85,10 @@
   padding-top: 0.06em;
 }
 
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

@@ -40,8 +40,9 @@
   --color-line-dark: var(--line-dark);
   --color-line-dark-strong: rgba(244, 243, 239, 0.28);
 
-  /* Tipografia forte, direta e sem mono */
+  /* Tipografia forte, direta e editorial */
   --font-display: 'Anton', ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: 'Barlow Condensed', 'Anton', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* Layout */

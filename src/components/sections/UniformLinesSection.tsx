@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { UNIFORM_LINES } from '../../data/brand';
 import { gsap } from '../../lib/motion';
-import { ArrowRightIcon } from '../ui/BrandIcons';
 
 export function UniformLinesSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -49,18 +48,11 @@ export function UniformLinesSection() {
       <div className="site-container">
         <div
           data-lines-heading
-          className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end md:mb-12"
+          className="mb-10 md:mb-12"
         >
           <h2 className="font-display m-0 text-[clamp(2.4rem,4.8vw,3.9rem)] uppercase leading-[1.18] text-white">
             Nossas linhas
           </h2>
-          <Link
-            to="/contato"
-            className="link-clean self-start text-sm text-[var(--ink-light)]/85 hover:text-white sm:self-auto"
-          >
-            <span>Solicitar orçamento</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -87,13 +79,9 @@ export function UniformLinesSection() {
                     {line.shortTitle}
                   </Link>
                 </h3>
-                <Link
-                  to={`/linhas/${line.slug}`}
-                  aria-label={`Ver detalhes de ${line.title}`}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-[var(--accent-action)] text-white no-underline transition-colors hover:bg-[var(--accent-action-hover)]"
-                >
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
-                </Link>
+                <span className="text-xs font-medium tracking-[0.06em] tabular-nums text-[var(--ink-light-muted)] transition-colors group-hover:text-[var(--accent)]">
+                  {line.index}
+                </span>
               </div>
               <p className="m-0 mt-1.5 text-sm leading-[1.5] text-[var(--ink-light-muted)]">
                 {line.subtitle}

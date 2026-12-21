@@ -1,6 +1,6 @@
 import { BRAND, buildWhatsAppUrl } from '../data/brand';
 import { WhatsAppComposer } from '../components/ui/WhatsAppComposer';
-import { ArrowUpRightIcon, ChatIcon } from '../components/ui/BrandIcons';
+import { CameraIcon } from '../components/ui/BrandIcons';
 
 export function ContactPage() {
   return (
@@ -20,9 +20,8 @@ export function ContactPage() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-display inline-flex w-fit items-center gap-2.5 text-3xl text-[var(--ink-dark)] no-underline hover:text-[var(--accent-action)]"
+              className="font-display inline-flex w-fit items-center text-3xl text-[var(--ink-dark)] no-underline hover:text-[var(--accent-action)]"
             >
-              <ChatIcon className="h-6 w-6 text-[var(--accent-action)]" />
               <span className="tabular-nums">{BRAND.whatsappDisplay}</span>
             </a>
 
@@ -32,8 +31,8 @@ export function ContactPage() {
               rel="noopener noreferrer"
               className="link-clean w-fit text-sm text-[var(--ink-dark-muted)] hover:text-[var(--ink-dark)]"
             >
+              <CameraIcon className="h-4 w-4" />
               <span>{BRAND.instagramHandle}</span>
-              <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

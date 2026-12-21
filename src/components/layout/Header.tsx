@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../../data/brand';
-import { ChatIcon, CloseIcon, MenuIcon } from '../ui/BrandIcons';
+import { CloseIcon, MenuIcon } from '../ui/BrandIcons';
 
 const NAV_ITEMS = [
   { to: '/#linhas', label: 'Linhas', isAnchor: true },
@@ -12,19 +12,46 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
   const location = useLocation();
 
   useEffect(() => {
     setMenuOpen(false);
+    setHidden(false);
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      setScrolled(currentY > 24);
+
+      if (menuOpen || currentY <= 80) {
+        setHidden(false);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollY.current;
+      // Ignora micro-oscilações de trackpad/inércia
+      if (Math.abs(delta) < 8) return;
+
+      if (delta > 0 && currentY > 100) {
+        setHidden(true);
+      } else if (delta < 0) {
+        setHidden(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -37,7 +64,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200 ${
+      onFocus={() => setHidden(false)}
+      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+        hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
+      } ${
         scrolled || menuOpen
           ? 'border-b border-[var(--line-dark)] bg-[#0d0c0c]/95 backdrop-blur-md'
           : 'border-b border-transparent bg-gradient-to-b from-[#0d0c0c]/85 to-transparent'
@@ -90,9 +120,8 @@ export function Header() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-press hidden items-center gap-2 bg-[var(--accent-action)] px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-[var(--accent-action-hover)] sm:inline-flex"
+            className="btn-press hidden items-center justify-center bg-[var(--accent-action)] px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-[var(--accent-action-hover)] sm:inline-flex"
           >
-            <ChatIcon className="h-4 w-4" />
             <span>Orçamento</span>
           </a>
 
@@ -128,9 +157,8 @@ export function Header() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press mt-2 inline-flex items-center justify-center gap-2 bg-[var(--accent-action)] px-5 py-3.5 text-sm font-semibold text-white no-underline"
+              className="btn-press mt-2 inline-flex items-center justify-center bg-[var(--accent-action)] px-5 py-3.5 text-sm font-semibold text-white no-underline"
             >
-              <ChatIcon className="h-4 w-4" />
               <span>Falar no WhatsApp</span>
             </a>
           </nav>

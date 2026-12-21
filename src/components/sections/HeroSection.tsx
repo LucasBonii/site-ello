@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND, buildWhatsAppUrl } from '../../data/brand';
 import { gsap } from '../../lib/motion';
-import { ArrowDownIcon, ArrowRightIcon } from '../ui/BrandIcons';
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -79,10 +78,9 @@ export function HeroSection() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press inline-flex items-center gap-3 bg-[var(--accent-action)] px-7 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
+              className="btn-press inline-flex items-center justify-center bg-[var(--accent-action)] px-7 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
             >
               <span>Solicitar orçamento</span>
-              <ArrowRightIcon className="h-4 w-4" />
             </a>
           </div>
         </div>
@@ -93,7 +91,7 @@ export function HeroSection() {
           to="/#linhas"
           className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-[var(--ink-light)]/75 no-underline transition-colors hover:text-white"
         >
-          <ArrowDownIcon className="h-3.5 w-3.5" />
+          <span aria-hidden="true" className="block h-4 w-px bg-current opacity-70" />
           <span>Role para ver</span>
         </Link>
       </div>

@@ -161,7 +161,7 @@ export const UNIFORM_LINES: UniformLine[] = [
     editorialIntro:
       'Quando o uniforme faz parte da proteção diária da equipe, a construção da peça faz toda a diferença. Oferecemos soluções voltadas à exposição solar e ao uso operacional pesado.',
     image: './images/line-agro-brim.jpg',
-    imageAlt: 'Profissional vestindo camisa de brim azul-marinho reforçada com costura dupla e bolsos frontais em luz natural',
+    imageAlt: 'Trabalhador rural vestindo camiseta manga longa azul-marinho de proteção UV em lavoura de soja no Paraná',
     applications: ['Equipes rurais e agronegócio', 'Trabalho externo com exposição solar', 'Oficinas, logística e construção', 'Operações industriais e serviços pesados'],
     details: [
       { label: 'Linha Campo', value: 'Camisetas manga longa com proteção UV' },

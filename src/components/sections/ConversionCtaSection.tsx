@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { BRAND, buildWhatsAppUrl } from '../../data/brand';
 import { gsap } from '../../lib/motion';
 import { WhatsAppComposer } from '../ui/WhatsAppComposer';
-import { PhoneIcon } from '../ui/BrandIcons';
 
 export function ConversionCtaSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -61,8 +60,7 @@ export function ConversionCtaSection() {
             rel="noopener noreferrer"
             className="link-clean mt-7 text-sm text-[var(--ink-dark)] hover:text-[var(--accent-action)]"
           >
-            <PhoneIcon className="h-4 w-4" />
-            <span>{BRAND.whatsappDisplay}</span>
+            <span>WhatsApp: {BRAND.whatsappDisplay}</span>
           </a>
         </div>
 

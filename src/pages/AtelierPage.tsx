@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { BRAND, MACRO_DETAILS, buildWhatsAppUrl } from '../data/brand';
-import { ChatIcon } from '../components/ui/BrandIcons';
 
 export function AtelierPage() {
   return (
@@ -57,9 +56,8 @@ export function AtelierPage() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press inline-flex items-center gap-2.5 bg-[var(--accent-action)] px-6 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
+              className="btn-press inline-flex items-center justify-center bg-[var(--accent-action)] px-6 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
             >
-              <ChatIcon className="h-4 w-4" />
               <span>Falar no WhatsApp</span>
             </a>
             <Link to="/contato" className="link-clean text-sm text-[var(--ink-dark)]">

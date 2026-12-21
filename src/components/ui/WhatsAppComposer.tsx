@@ -1,6 +1,6 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { BRAND, UNIFORM_LINES, buildWhatsAppUrl } from '../../data/brand';
-import { BuildingIcon, CapIcon, ChatIcon } from './BrandIcons';
+import { BuildingIcon, CapIcon } from './BrandIcons';
 
 interface WhatsAppComposerProps {
   initialLine?: string;
@@ -154,9 +154,8 @@ export function WhatsAppComposer({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <button
           type="submit"
-          className="btn-press inline-flex items-center justify-center gap-2.5 bg-[var(--accent-action)] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.04em] text-white hover:bg-[var(--accent-action-hover)]"
+          className="btn-press inline-flex items-center justify-center bg-[var(--accent-action)] px-6 py-3.5 text-sm font-bold uppercase tracking-[0.04em] text-white hover:bg-[var(--accent-action-hover)]"
         >
-          <ChatIcon className="h-4 w-4" />
           <span>Enviar no WhatsApp</span>
         </button>
 

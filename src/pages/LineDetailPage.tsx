@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { UNIFORM_LINES, buildWhatsAppUrl } from '../data/brand';
 import { WhatsAppComposer } from '../components/ui/WhatsAppComposer';
-import { ArrowLeftIcon, ArrowRightIcon, ChatIcon } from '../components/ui/BrandIcons';
+import { ArrowLeftIcon } from '../components/ui/BrandIcons';
 
 export function LineDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,9 +44,8 @@ export function LineDetailPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press inline-flex items-center gap-2.5 bg-[var(--accent-action)] px-6 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
+                  className="btn-press inline-flex items-center justify-center bg-[var(--accent-action)] px-6 py-4 text-sm font-bold uppercase tracking-[0.04em] text-white no-underline hover:bg-[var(--accent-action-hover)]"
                 >
-                  <ChatIcon className="h-4 w-4" />
                   <span>Consultar {line.shortTitle}</span>
                 </a>
               </div>
@@ -127,7 +126,9 @@ export function LineDetailPage() {
                 className="group flex items-center justify-between gap-4 border-t border-[var(--line-dark)] pt-5 text-white no-underline hover:text-[var(--accent)]"
               >
                 <span className="text-lg font-bold">{item.title}</span>
-                <ArrowRightIcon className="h-4 w-4 shrink-0" />
+                <span className="text-xs font-medium tracking-[0.06em] tabular-nums text-[var(--ink-light-muted)] group-hover:text-[var(--accent)]">
+                  {item.index}
+                </span>
               </Link>
             ))}
           </div>
