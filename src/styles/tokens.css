@@ -1,0 +1,66 @@
+:root {
+  /* Paleta Ello Uniformes */
+  --bg-dark: #0d0c0c;
+  --bg-dark-surface: #141313;
+  --bg-dark-elevated: #1b1919;
+
+  --bg-light: #f4f3ef;
+  --bg-white: #ffffff;
+
+  --ink-light: #f4f3ef;
+  --ink-light-muted: #aba8a8;
+  --ink-dark: #121111;
+  --ink-dark-muted: #524e4e;
+
+  --accent: #ec3236;
+  --accent-action: #cf2024;
+  --accent-action-hover: #a8181c;
+  --on-accent: #ffffff;
+
+  --line-dark: rgba(244, 243, 239, 0.14);
+  --line-light: rgba(18, 17, 17, 0.12);
+
+  /* Aliases semânticos compatíveis */
+  --color-bg-paper: var(--bg-light);
+  --color-bg-surface: var(--bg-white);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-dark-elevated: var(--bg-dark-surface);
+  --color-ink-primary: var(--ink-dark);
+  --color-ink-secondary: var(--ink-dark-muted);
+  --color-ink-muted: #625e5e;
+  --color-ink-inverse: var(--ink-light);
+  --color-ink-inverse-secondary: #cfcbcb;
+  --color-ink-inverse-muted: var(--ink-light-muted);
+  --color-accent: var(--accent);
+  --color-accent-action: var(--accent-action);
+  --color-accent-action-hover: var(--accent-action-hover);
+  --color-accent-on-accent: var(--on-accent);
+  --color-line-light: var(--line-light);
+  --color-line-light-strong: rgba(18, 17, 17, 0.24);
+  --color-line-dark: var(--line-dark);
+  --color-line-dark-strong: rgba(244, 243, 239, 0.28);
+
+  /* Tipografia forte, direta e sem mono */
+  --font-display: 'Anton', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Layout */
+  --container-max: 1380px;
+  --container-pad: clamp(1.25rem, 4vw, 4rem);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-control: 200ms;
+
+  /* Focus */
+  --focus-ring-dark: #ff6b6e;
+  --focus-ring-light: #cf2024;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+}

@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-dark);
+    color: var(--ink-light);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--bg-dark);
+    color: var(--ink-light);
+  }
+
+  ::selection {
+    background-color: var(--accent-action);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-dark);
+    outline-offset: 3px;
+  }
+
+  .surface-light :focus-visible {
+    outline-color: var(--focus-ring-light);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  transform: translateY(-160%);
+  background-color: var(--accent-action);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--duration-control) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.site-container {
+  width: min(100% - (var(--container-pad) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+/* Anton exige line-height 1.18+ para acentos (Ê, É, Á, Ã, Ç) nunca encostarem na linha de cima */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.18;
+  padding-top: 0.06em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-press {
+  transition:
+    background-color var(--duration-control) var(--ease-out),
+    color var(--duration-control) var(--ease-out),
+    border-color var(--duration-control) var(--ease-out),
+    transform var(--duration-fast) ease-out;
+}
+
+.btn-press:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.link-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2rem;
+  transition:
+    color var(--duration-control) var(--ease-out),
+    border-color var(--duration-control) var(--ease-out);
+}
+
+/* Hotspot pulsante discreto sobre a camisa polo */
+@keyframes hotspot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  animation: hotspot-pulse 2.2s ease-out infinite;
+}
+
+/* Tooltip flutuante dos pontos da camisa polo */
+@keyframes tooltip-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tooltip-pop {
+  animation: tooltip-pop 200ms var(--ease-out) both;
+}
+
+/* Transição suave ao trocar de página */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-enter {
+  animation: page-enter 0.52s var(--ease-out) both;
+}
+
+@keyframes route-bar {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.route-progress-bar {
+  transform-origin: left center;
+  animation: route-bar 0.55s var(--ease-out) forwards;
+}
+
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-icon {
+  transition: transform 220ms var(--ease-out);
+}
