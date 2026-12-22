@@ -17,7 +17,7 @@ export function HeroSection() {
         { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', stagger: 0.1 }
       );
       gsap.to('[data-hero-bg]', {
-        yPercent: 5,
+        yPercent: -4,
         ease: 'none',
         scrollTrigger: {
           trigger: el,
@@ -36,20 +36,23 @@ export function HeroSection() {
       ref={heroRef}
       className="relative z-10 flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#0d0c0c] pb-10 pt-[var(--header-height)] md:justify-center md:pb-14"
     >
-      <picture className="pointer-events-none absolute inset-0 z-0 block h-full w-full">
-        <source media="(min-width: 768px)" srcSet="./images/hero-dark-desktop.jpg" />
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <img
           data-hero-bg
-          src="./images/hero-dark-mobile.jpg"
-          alt="Uniforme empresarial Ello: polo grafite com friso vermelho sutil na gola e nos punhos"
-          className="h-[108%] w-full object-cover object-top md:object-center"
+          src="./images/hero-concrete-polo.jpg"
+          alt="Modelo vestindo camisa polo grafite estruturada em cenário arquitetônico de concreto escuro"
+          className="h-[106%] w-full object-cover object-[76%_top] md:object-[center_top]"
           loading="eager"
         />
-      </picture>
+      </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0d0c0c] via-[#0d0c0c]/60 to-transparent md:bg-[linear-gradient(to_right,#0d0c0c_0%,#0d0c0c_47%,rgba(13,12,12,0.55)_56%,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0d0c0c] via-[#0d0c0c]/65 to-[#0d0c0c]/25 md:bg-[linear-gradient(to_right,rgba(13,12,12,0.78)_0%,rgba(13,12,12,0.46)_42%,rgba(13,12,12,0.1)_64%,transparent_82%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-t from-[#0d0c0c] to-transparent"
       />
 
       <div className="site-container relative z-10 flex flex-col justify-end md:justify-center">

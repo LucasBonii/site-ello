@@ -9,39 +9,21 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-30 overflow-hidden bg-[#0d0c0c] text-[var(--ink-light)]">
-      {/* Faixa fotográfica full-width fundida ao fundo escuro */}
-      <div className="relative h-[200px] w-full overflow-hidden sm:h-[250px] md:h-[310px]">
-        <img
-          src="./images/atelier-craft.jpg"
-          alt="Mesa de corte do ateliê Ello Uniformes com tesoura de alfaiate e linhas"
-          className="h-full w-full object-cover object-center"
-          loading="lazy"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-black/35 to-[#0d0c0c]"
-        />
-        <div className="site-container absolute inset-x-0 bottom-5 sm:bottom-7">
-          <p className="m-0 text-xs font-medium uppercase tracking-[0.1em] text-white/80">
-            {BRAND.years} anos de confecção própria em {BRAND.city}/{BRAND.state}
-          </p>
-        </div>
-      </div>
-
-      {/* Corpo editorial limpo */}
-      <div className="site-container grid grid-cols-1 gap-10 py-12 md:grid-cols-12 md:py-16">
+    <footer className="relative z-30 overflow-hidden border-t border-[var(--line-dark)] bg-[#0d0c0c] text-[var(--ink-light)]">
+      {/* Corpo editorial compacto */}
+      <div className="site-container grid grid-cols-1 gap-10 pb-2 pt-12 md:grid-cols-12 md:pb-3 md:pt-14">
         <div className="md:col-span-5">
           <img
             src="./images/logo-ello-light.png"
             alt="Ello Uniformes"
             className="h-11 w-auto object-contain"
           />
-          <p className="m-0 mt-5 max-w-[38ch] text-[0.95rem] leading-[1.6] text-[var(--ink-light-muted)]">
-            Uniformes empresariais, escolares, linha branca e agro/brim com acabamento próprio.
+          <p className="m-0 mt-4 max-w-[38ch] text-[0.95rem] leading-[1.6] text-[var(--ink-light-muted)]">
+            Há {BRAND.years} anos confeccionando uniformes empresariais, escolares, linha branca e
+            agro/brim em {BRAND.city}/{BRAND.state}.
           </p>
 
-          <div className="mt-6 flex flex-col gap-1.5">
+          <div className="mt-5 flex flex-col gap-1.5">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
@@ -59,6 +41,10 @@ export function Footer() {
               {BRAND.instagramHandle}
             </a>
           </div>
+
+          <p className="m-0 mt-6 text-xs text-[var(--ink-light-muted)]/80">
+            © {year} {BRAND.name} · {BRAND.city}, {BRAND.state}
+          </p>
         </div>
 
         <div className="md:col-span-4">
@@ -94,6 +80,14 @@ export function Footer() {
             </li>
             <li>
               <Link
+                to="/#localizacao"
+                className="text-sm text-[var(--ink-light)]/85 no-underline transition-colors hover:text-white"
+              >
+                Localização
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/contato"
                 className="text-sm text-[var(--ink-light)]/85 no-underline transition-colors hover:text-white"
               >
@@ -121,24 +115,64 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Wordmark monumental */}
-      <div className="site-container overflow-hidden pb-6 pt-2">
-        <p
+      {/* Detalhe compacto em contornos vazados com extensão full-width */}
+      <div className="relative w-full overflow-hidden bg-[#0d0c0c] pb-3 pt-2 sm:pb-4 sm:pt-3">
+        <svg
           aria-hidden="true"
-          className="font-editorial m-0 select-none whitespace-nowrap text-center text-[clamp(2.8rem,10.8vw,9.4rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.025em] text-white/[0.08]"
+          viewBox="0 0 1920 220"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          Ello Uniformes<span className="text-[var(--accent)]/75">.</span>
-        </p>
-      </div>
+          <defs>
+            <linearGradient id="footer-wing-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#f4f3ef" stopOpacity="0.22" />
+              <stop offset="16%" stopColor="#f4f3ef" stopOpacity="0.72" />
+              <stop offset="28%" stopColor="#f4f3ef" stopOpacity="0.6" />
+              <stop offset="33%" stopColor="#f4f3ef" stopOpacity="0" />
+              <stop offset="67%" stopColor="#f4f3ef" stopOpacity="0" />
+              <stop offset="72%" stopColor="#f4f3ef" stopOpacity="0.6" />
+              <stop offset="84%" stopColor="#f4f3ef" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#f4f3ef" stopOpacity="0.22" />
+            </linearGradient>
+          </defs>
 
-      {/* Barra legal */}
-      <div className="site-container flex flex-col justify-between gap-2 border-t border-[var(--line-dark)] py-6 text-xs text-[var(--ink-light-muted)] sm:flex-row">
-        <p className="m-0">
-          © {year} {BRAND.name}
-        </p>
-        <p className="m-0">
-          {BRAND.city} · {BRAND.state}
-        </p>
+          {/* Contorno suave contínuo de fundo */}
+          <path
+            d="M0,104 C210,72 410,126 640,94 C860,64 1080,122 1320,88 C1540,58 1740,106 1920,82"
+            fill="none"
+            stroke="rgba(244,243,239,0.08)"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+
+          {/* Linha principal de contorno nas laterais */}
+          <path
+            d="M0,132 C160,108 320,144 480,120 C560,110 610,116 640,116 M1280,122 C1330,122 1410,104 1560,128 C1700,150 1820,118 1920,126"
+            fill="none"
+            stroke="url(#footer-wing-stroke)"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+
+          {/* Costura pontilhada principal nas laterais */}
+          <path
+            d="M0,142 C160,118 320,154 480,130 C560,120 610,126 640,126 M1280,132 C1330,132 1410,114 1560,138 C1700,160 1820,128 1920,136"
+            fill="none"
+            stroke="url(#footer-wing-stroke)"
+            strokeWidth="1.15"
+            strokeDasharray="6 6"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div className="relative z-10 mx-auto w-full max-w-[800px] px-4 sm:px-6">
+          <img
+            src="./images/footer-contours.png"
+            alt="Ilustração em contornos com fita métrica, carretel, tesoura, máquina de costura e botão sobre linha de costura"
+            className="pointer-events-none mx-auto block w-full select-none opacity-80 [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)]"
+            loading="eager"
+          />
+        </div>
       </div>
     </footer>
   );

@@ -1,3 +1,11 @@
+export interface LineGalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  tag: string;
+}
+
 export interface UniformLine {
   slug: string;
   index: string;
@@ -10,6 +18,7 @@ export interface UniformLine {
   editorialIntro: string;
   image: string;
   imageAlt: string;
+  gallery: LineGalleryItem[];
   applications: string[];
   details: {
     label: string;
@@ -50,8 +59,9 @@ export interface FaqItem {
 }
 
 /**
- * Dados institucionais verificados diretamente em @ello.uniformes e assets/logo.png.
- * Nenhuma informação de endereço de rua, horário exato, preço ou métrica foi inventada.
+ * Dados institucionais verificados diretamente em @ello.uniformes, assets/logo.png
+ * e no link oficial do Google Maps fornecido pelo cliente.
+ * Nenhuma informação de horário exato, preço ou métrica foi inventada.
  */
 export const BRAND = {
   name: 'Ello Uniformes',
@@ -61,6 +71,15 @@ export const BRAND = {
   city: 'Chopinzinho',
   state: 'PR',
   locationLabel: 'Chopinzinho · PR',
+  streetAddress: 'Rua Padre Diogo Antônio Feijó, 4113',
+  neighborhood: 'Centro',
+  postalCode: '85560-000',
+  fullAddress: 'Rua Padre Diogo Antônio Feijó, 4113 — Centro, Chopinzinho/PR',
+  coordinates: { lat: -25.8551486, lng: -52.5289514 },
+  coordinatesDisplay: '25°51\'18.5"S · 52°31\'44.2"W',
+  googleMapsUrl: 'https://maps.app.goo.gl/3nGNiYBFCwJ8RCm99',
+  googleMapsEmbedUrl:
+    'https://maps.google.com/maps?q=Ello+Uniformes,+Rua+Diogo+Ant%C3%B4nio+Feij%C3%B3,+4113,+Chopinzinho+-+PR&ll=-25.8551486,-52.5289514&z=16&hl=pt-BR&output=embed',
   instagramHandle: '@ello.uniformes',
   instagramUrl: 'https://www.instagram.com/ello.uniformes/',
   whatsappDisplay: '(46) 99106-3234',
@@ -90,6 +109,36 @@ export const UNIFORM_LINES: UniformLine[] = [
       'Um bom uniforme empresarial comunica cuidado antes mesmo da primeira conversa. Na Ello, trabalhamos do corte à entrega para que a sua equipe vista uma peça confortável, durável e coerente com a identidade visual da empresa.',
     image: './images/line-empresarial.jpg',
     imageAlt: 'Dois profissionais vestindo camisas polo grafite com friso vermelho sutil na gola e nos punhos',
+    gallery: [
+      {
+        id: 'emp-1',
+        src: './images/anatomy-polo-dark.jpg',
+        alt: 'Camisa polo grafite estruturada com friso vermelho fino na gola e nos punhos',
+        caption: 'Camisa polo piquet com friso contrastante na gola',
+        tag: 'Polo',
+      },
+      {
+        id: 'emp-2',
+        src: './images/jacket-with-logo.jpg',
+        alt: 'Jaqueta corporativa grafite personalizada com bordado no peito',
+        caption: 'Jaqueta corporativa personalizada com bordado',
+        tag: 'Jaqueta',
+      },
+      {
+        id: 'emp-3',
+        src: './images/gallery-empresarial-team.jpg',
+        alt: 'Dois profissionais em escritório moderno vestindo polos corporativas grafite e azul-marinho',
+        caption: 'Composição alinhada para equipes administrativas e atendimento',
+        tag: 'Equipe',
+      },
+      {
+        id: 'emp-4',
+        src: './images/macro-embroidery.jpg',
+        alt: 'Macro de bordado industrial em linhas branca e vermelha sobre tecido escuro',
+        caption: 'Bordado de alta densidade com definição nítida da marca',
+        tag: 'Acabamento',
+      },
+    ],
     applications: ['Escritórios e equipes administrativas', 'Comércio e atendimento ao público', 'Ações sazonais e eventos corporativos', 'Equipes externas e operacionais'],
     details: [
       { label: 'Modelos', value: 'Camisas polo personalizadas, camisetas de algodão e peças sob encomenda' },
@@ -114,6 +163,36 @@ export const UNIFORM_LINES: UniformLine[] = [
       'A rotina escolar exige resistência às lavagens, conforto térmico e mobilidade. Mantemos estoque organizado para atender famílias e estudantes de diferentes escolas ao longo de todo o ano letivo.',
     image: './images/line-escolar.jpg',
     imageAlt: 'Uniformes escolares dobrados com cuidado em prateleira de ateliê em tons de branco, verde escuro com detalhe vermelho e azul-marinho',
+    gallery: [
+      {
+        id: 'esc-1',
+        src: './images/gallery-escolar-camiseta.jpg',
+        alt: 'Estudantes em pátio escolar vestindo camisetas de uniforme branco e azul-marinho com ribana estruturada',
+        caption: 'Camisetas escolares leves e resistentes à rotina diária',
+        tag: 'Rotina',
+      },
+      {
+        id: 'esc-2',
+        src: './images/gallery-escolar-conjunto.jpg',
+        alt: 'Conjunto de uniformes escolares dobrados em bancada neutra com camiseta branca e jaqueta azul-marinho',
+        caption: 'Conjuntos organizados com pronta entrega em Chopinzinho',
+        tag: 'Conjunto',
+      },
+      {
+        id: 'esc-3',
+        src: './images/macro-piquet.jpg',
+        alt: 'Macro de malha piquet mostrando trama fechada e resistente',
+        caption: 'Malha estável que mantém o caimento após lavagens',
+        tag: 'Tecido',
+      },
+      {
+        id: 'esc-4',
+        src: './images/macro-coverstitch.jpg',
+        alt: 'Macro de costura galoneira dupla reforçada sobre tecido escuro',
+        caption: 'Costura dupla reforçada para acompanhar o movimento',
+        tag: 'Costura',
+      },
+    ],
     applications: ['Uso diário escolar', 'Educação infantil ao ensino médio', 'Reposição rápida durante o ano letivo', 'Antecipação de volta às aulas'],
     details: [
       { label: 'Disponibilidade', value: 'Amplo estoque à pronta entrega em diferentes tamanhos' },
@@ -138,6 +217,36 @@ export const UNIFORM_LINES: UniformLine[] = [
       'Longos turnos pedem peças leves, fáceis de vestir e que preservem uma apresentação impecável. Nossa linha voltada à área da saúde equilibra funcionalidade de bolsos e conforto ao movimento.',
     image: './images/line-saude.jpg',
     imageAlt: 'Profissional da saúde vestindo pijama cirúrgico azul-marinho de caimento estruturado em corredor de clínica iluminado',
+    gallery: [
+      {
+        id: 'sau-1',
+        src: './images/gallery-saude-equipe.jpg',
+        alt: 'Médica de jaleco branco e profissional de enfermagem de scrub azul em corredor de clínica',
+        caption: 'Visual padronizado para equipes de clínicas e hospitais',
+        tag: 'Equipe',
+      },
+      {
+        id: 'sau-2',
+        src: './images/gallery-saude-jaleco.jpg',
+        alt: 'Detalhe de jaleco branco estruturado com lapela e bolso com costura reforçada',
+        caption: 'Jalecos com lapela estruturada e acabamento preciso',
+        tag: 'Jaleco',
+      },
+      {
+        id: 'sau-3',
+        src: './images/macro-piquet.jpg',
+        alt: 'Close da textura de tecido selecionado com boa respirabilidade',
+        caption: 'Tecidos selecionados para conforto térmico em longos turnos',
+        tag: 'Tecido',
+      },
+      {
+        id: 'sau-4',
+        src: './images/macro-coverstitch.jpg',
+        alt: 'Close da costura dupla reforçada garantindo durabilidade em lavagens',
+        caption: 'Costura firme preparada para higienização frequente',
+        tag: 'Acabamento',
+      },
+    ],
     applications: ['Consultórios médicos e odontológicos', 'Clínicas especializadas', 'Hospitais e enfermarias', 'Laboratórios e atendimento em saúde'],
     details: [
       { label: 'Peça destaque', value: 'Pijamas cirúrgicos (scrubs) gola V com bolsos' },
@@ -162,6 +271,36 @@ export const UNIFORM_LINES: UniformLine[] = [
       'Quando o uniforme faz parte da proteção diária da equipe, a construção da peça faz toda a diferença. Oferecemos soluções voltadas à exposição solar e ao uso operacional pesado.',
     image: './images/line-agro-brim.jpg',
     imageAlt: 'Trabalhador rural vestindo camiseta manga longa azul-marinho de proteção UV em lavoura de soja no Paraná',
+    gallery: [
+      {
+        id: 'agr-1',
+        src: './images/gallery-agro-uv.jpg',
+        alt: 'Dois profissionais do agronegócio em lavoura de soja vestindo camisetas manga longa com proteção UV',
+        caption: 'Camisetas manga longa UV para exposição solar no campo',
+        tag: 'Agro UV',
+      },
+      {
+        id: 'agr-2',
+        src: './images/gallery-agro-brim.jpg',
+        alt: 'Profissional em oficina vestindo camisa de brim pesada com bolsos utilitários reforçados',
+        caption: 'Linha brim com bolsos utilitários e alta resistência',
+        tag: 'Brim',
+      },
+      {
+        id: 'agr-3',
+        src: './images/macro-jacket-fabric.jpg',
+        alt: 'Close de costura estruturada de ombro e tecido técnico resistente',
+        caption: 'Tecido técnico estruturado para rotinas exigentes',
+        tag: 'Tecido',
+      },
+      {
+        id: 'agr-4',
+        src: './images/macro-coverstitch.jpg',
+        alt: 'Macro de pesponto duplo em costura reforçada',
+        caption: 'Pesponto duplo nas áreas de maior tração',
+        tag: 'Costura',
+      },
+    ],
     applications: ['Equipes rurais e agronegócio', 'Trabalho externo com exposição solar', 'Oficinas, logística e construção', 'Operações industriais e serviços pesados'],
     details: [
       { label: 'Linha Campo', value: 'Camisetas manga longa com proteção UV' },

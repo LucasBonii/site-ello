@@ -157,3 +157,33 @@ export function PlusIcon({ className = 'h-4 w-4' }: IconProps) {
     </svg>
   );
 }
+
+export function MapPinIcon({ className = 'h-4 w-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M12 22C12 22 19 15.8 19 10C19 6.13401 15.866 3 12 3C8.13401 3 5 6.13401 5 10C5 15.8 12 22 12 22Z"
+        fill="currentColor"
+        fillOpacity="0.32"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10" r="2.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ExpandIcon({ className = 'h-4 w-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M9 4H4V9M15 4H20V9M20 15V20H15M4 15V20H9"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

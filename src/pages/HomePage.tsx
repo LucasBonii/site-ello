@@ -4,6 +4,7 @@ import { GarmentAnatomySection } from '../components/sections/GarmentAnatomySect
 import { JacketShowcaseSection } from '../components/sections/JacketShowcaseSection';
 import { ProcessStorySection } from '../components/sections/ProcessStorySection';
 import { FaqSection } from '../components/sections/FaqSection';
+import { LocationSection } from '../components/sections/LocationSection';
 import { ConversionCtaSection } from '../components/sections/ConversionCtaSection';
 
 export function HomePage() {
@@ -15,6 +16,7 @@ export function HomePage() {
       <JacketShowcaseSection />
       <ProcessStorySection />
       <FaqSection />
+      <LocationSection />
       <ConversionCtaSection />
     </>
   );

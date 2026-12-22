@@ -1,6 +1,6 @@
 import { BRAND, buildWhatsAppUrl } from '../data/brand';
 import { WhatsAppComposer } from '../components/ui/WhatsAppComposer';
-import { CameraIcon } from '../components/ui/BrandIcons';
+import { ArrowUpRightIcon, CameraIcon, MapPinIcon } from '../components/ui/BrandIcons';
 
 export function ContactPage() {
   return (
@@ -34,6 +34,28 @@ export function ContactPage() {
               <CameraIcon className="h-4 w-4" />
               <span>{BRAND.instagramHandle}</span>
             </a>
+
+            <div className="mt-2 border-t border-[var(--line-light)] pt-5">
+              <p className="m-0 inline-flex items-start gap-2 text-sm leading-[1.55] text-[var(--ink-dark-muted)]">
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-action)]" />
+                <span>
+                  <strong className="font-semibold text-[var(--ink-dark)]">
+                    {BRAND.streetAddress}
+                  </strong>
+                  <br />
+                  {BRAND.neighborhood} · {BRAND.city}/{BRAND.state} · CEP {BRAND.postalCode}
+                </span>
+              </p>
+              <a
+                href={BRAND.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-clean mt-3 inline-flex w-fit text-sm text-[var(--ink-dark)] hover:text-[var(--accent-action)]"
+              >
+                <span>Ver no Google Maps</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            </div>
           </div>
         </div>
 
