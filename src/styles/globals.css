@@ -263,15 +263,6 @@
   animation: page-enter 0.48s var(--ease-out) backwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-transition-enter,
-  .route-progress-bar,
-  .hotspot-ring,
-  .tooltip-pop {
-    animation: none !important;
-  }
-}
-
 @keyframes route-bar {
   0% {
     transform: scaleX(0);

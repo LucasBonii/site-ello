@@ -20,9 +20,6 @@ export function LineDetailPage() {
     const el = pageRef.current;
     if (!el || !line) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '[data-gallery-card]',

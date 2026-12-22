@@ -13,7 +13,6 @@ let tickerCallback: ((time: number) => void) | null = null;
  */
 export function initSmoothScroll(): Lenis | null {
   if (typeof window === 'undefined') return null;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   if (activeLenis) return activeLenis;
 
   const lenis = new Lenis({
