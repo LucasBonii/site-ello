@@ -43,7 +43,7 @@ export function UniformLinesSection() {
     <section
       ref={sectionRef}
       id="linhas"
-      className="relative z-10 scroll-mt-[var(--header-height)] bg-[#0d0c0c] py-20 text-[var(--ink-light)] md:py-24"
+      className="relative z-10 scroll-mt-[var(--header-height)] bg-[#0d0c0c] py-20 text-[var(--ink-light)] md:py-24 lg:sticky lg:top-0"
     >
       <div className="site-container">
         <div
