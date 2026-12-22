@@ -53,6 +53,103 @@
   }
 }
 
+/* Scrollbar temática (costura / ateliê Ello) apenas em computadores */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--bg-dark);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 4px,
+      rgba(244, 243, 239, 0.2) 4px 9px,
+      transparent 9px 14px
+    );
+    background-size: 2px 14px;
+    background-position: center top;
+    background-repeat: repeat-y;
+    border-left: 1px solid var(--line-dark);
+  }
+
+  ::-webkit-scrollbar-track:horizontal {
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 4px,
+      rgba(244, 243, 239, 0.2) 4px 9px,
+      transparent 9px 14px
+    );
+    background-size: 14px 2px;
+    background-position: left center;
+    background-repeat: repeat-x;
+    border-left: none;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--accent-action);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.3) 3px 7px,
+      transparent 7px 12px
+    );
+    background-size: 2px 12px;
+    background-position: center;
+    background-repeat: repeat-y;
+    border: 2px solid var(--bg-dark);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:horizontal {
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.3) 3px 7px,
+      transparent 7px 12px
+    );
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.48) 3px 7px,
+      transparent 7px 12px
+    );
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--accent-action-hover);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.58) 3px 7px,
+      transparent 7px 12px
+    );
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: var(--bg-dark);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-action) var(--bg-dark);
+    }
+  }
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
