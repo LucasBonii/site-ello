@@ -6,6 +6,7 @@ import {
   destroySmoothScroll,
   initSmoothScroll,
   refreshScrollTrigger,
+  scrollToElementById,
   scrollToTopImmediate,
 } from '../../lib/motion';
 
@@ -28,22 +29,31 @@ export function SiteLayout({ children }: SiteLayoutProps) {
     setTransitionKey((k) => k + 1);
 
     if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
-      if (target) {
-        window.setTimeout(() => {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const targetId = hash.replace('#', '');
+      const timer = window.setTimeout(() => {
+        if (scrollToElementById(targetId)) {
           refreshScrollTrigger();
-        }, 80);
-        return;
-      }
+        }
+      }, 80);
+      return () => window.clearTimeout(timer);
     }
     scrollToTopImmediate();
-    window.setTimeout(refreshScrollTrigger, 120);
+    const timer = window.setTimeout(refreshScrollTrigger, 120);
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
+
+  const handleSkipToContent = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const main = document.getElementById('main-content');
+    if (main) {
+      main.focus({ preventScroll: true });
+      main.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-dark)] text-[var(--ink-light)]">
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" onClick={handleSkipToContent} className="skip-link">
         Pular para o conteúdo principal
       </a>
 
@@ -58,8 +68,9 @@ export function SiteLayout({ children }: SiteLayoutProps) {
 
       <main
         id="main-content"
+        tabIndex={-1}
         key={pathname}
-        className="page-transition-enter relative z-10"
+        className="page-transition-enter relative z-10 outline-none"
       >
         {children}
       </main>

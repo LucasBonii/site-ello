@@ -13,6 +13,7 @@ let tickerCallback: ((time: number) => void) | null = null;
  */
 export function initSmoothScroll(): Lenis | null {
   if (typeof window === 'undefined') return null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   if (activeLenis) return activeLenis;
 
   const lenis = new Lenis({
@@ -52,6 +53,35 @@ export function scrollToTopImmediate(): void {
   } else {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
+}
+
+export function scrollToTopSmooth(): void {
+  if (activeLenis) {
+    activeLenis.scrollTo(0, { duration: 1.0 });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+export function scrollToElementById(id: string): boolean {
+  if (typeof document === 'undefined') return false;
+  const target = document.getElementById(id);
+  if (!target) return false;
+
+  if (activeLenis) {
+    activeLenis.scrollTo(target, { offset: 0, duration: 0.9 });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  return true;
+}
+
+export function stopSmoothScroll(): void {
+  activeLenis?.stop();
+}
+
+export function startSmoothScroll(): void {
+  activeLenis?.start();
 }
 
 export function refreshScrollTrigger(): void {

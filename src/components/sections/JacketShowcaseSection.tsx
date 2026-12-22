@@ -100,14 +100,12 @@ export function JacketShowcaseSection() {
       );
 
       gsap.fromTo(
-        '[data-jacket-float]',
-        { y: 22, scale: 0.95, opacity: 0, rotate: -9 },
+        '[data-jacket-enter]',
+        { scale: 0.95, opacity: 0 },
         {
-          y: 0,
           scale: 1,
           opacity: 1,
-          rotate: -6,
-          duration: 1.0,
+          duration: 0.95,
           ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 80%', once: true },
         }
@@ -124,17 +122,21 @@ export function JacketShowcaseSection() {
         },
       });
 
-      gsap.to('[data-jacket-float]', {
-        y: -8,
-        rotate: -4.5,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.2,
-        },
-      });
+      gsap.fromTo(
+        '[data-jacket-float]',
+        { y: 12, rotate: -7.5 },
+        {
+          y: -10,
+          rotate: -4.5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
+          },
+        }
+      );
 
       gsap.fromTo(
         '[data-jacket-callout]',
@@ -211,7 +213,7 @@ export function JacketShowcaseSection() {
           >
             <h2
               data-jacket-type
-              className="font-editorial absolute left-[1.5%] top-[4.5%] m-0 bg-gradient-to-r from-white via-white/95 to-white/55 bg-clip-text text-[clamp(2.25rem,4.9vw,5.05rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.015em] text-transparent"
+              className="font-editorial absolute left-[1.5%] top-[4.5%] m-0 bg-gradient-to-r from-white via-white/95 to-white/55 bg-clip-text text-[clamp(1.75rem,4.1vw,5.05rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.015em] text-transparent lg:text-[clamp(2.5rem,4.9vw,5.05rem)]"
             >
               Quando a peça
               <br />
@@ -244,19 +246,21 @@ export function JacketShowcaseSection() {
 
           {/* CAMADA 2 (z-20): Jaqueta central transparente flutuando INTEIRA no palco */}
           <div className="pointer-events-none absolute left-[49.5%] top-[50.5%] z-20 w-[36.5%] -translate-x-1/2 -translate-y-1/2">
-            <div
-              data-jacket-float
-              className="relative w-full will-change-transform"
-              style={{
-                filter: 'drop-shadow(0 34px 40px rgba(10, 18, 26, 0.56))',
-              }}
-            >
-              <img
-                src="./images/jaqueta-softshell.png"
-                alt="Jaqueta corporativa softshell grafite personalizada com a logo Ello Uniformes no peito"
-                className="h-auto w-full object-contain"
-                loading="eager"
-              />
+            <div data-jacket-enter className="w-full">
+              <div
+                data-jacket-float
+                className="relative w-full will-change-transform"
+                style={{
+                  filter: 'drop-shadow(0 34px 40px rgba(10, 18, 26, 0.56))',
+                }}
+              >
+                <img
+                  src="./images/jaqueta-softshell.png"
+                  alt="Jaqueta corporativa softshell grafite personalizada com a logo Ello Uniformes no peito"
+                  className="h-auto w-full object-contain"
+                  loading="eager"
+                />
+              </div>
             </div>
           </div>
 
@@ -374,10 +378,10 @@ export function JacketShowcaseSection() {
             MOBILE STAGE (< md / < 768px) — Fiel à Referência 1
            ===================================================================== */}
         <div className="flex flex-col gap-10 md:hidden">
-          <div className="relative mx-auto min-h-[545px] w-full max-w-[460px] sm:min-h-[600px]">
+          <div className="relative mx-auto min-h-[600px] w-full max-w-[460px] sm:min-h-[640px]">
             <h2
               data-jacket-type
-              className="font-editorial pointer-events-none absolute left-0 top-0 z-10 m-0 select-none bg-gradient-to-r from-white via-white/95 to-white/60 bg-clip-text text-[clamp(2.35rem,10.6vw,3.3rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.015em] text-transparent"
+              className="font-editorial pointer-events-none absolute left-0 top-0 z-10 m-0 select-none bg-gradient-to-r from-white via-white/95 to-white/60 bg-clip-text text-[clamp(1.95rem,9vw,3rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.015em] text-transparent"
             >
               Quando a
               <br />
@@ -394,26 +398,28 @@ export function JacketShowcaseSection() {
               <OctagonCta href={whatsappUrl} size="mobile" />
             </div>
 
-            <div className="pointer-events-none absolute left-1/2 top-[55%] z-20 w-[80%] max-w-[330px] -translate-x-1/2 -translate-y-1/2">
-              <div
-                data-jacket-float
-                className="w-full will-change-transform"
-                style={{
-                  filter: 'drop-shadow(0 28px 34px rgba(10, 18, 26, 0.55))',
-                }}
-              >
-                <img
-                  src="./images/jaqueta-softshell.png"
-                  alt="Jaqueta corporativa softshell grafite personalizada com a logo Ello Uniformes no peito"
-                  className="h-auto w-full object-contain"
-                  loading="eager"
-                />
+            <div className="pointer-events-none absolute left-1/2 top-[59%] z-20 w-[72%] max-w-[300px] -translate-x-1/2 -translate-y-1/2">
+              <div data-jacket-enter className="w-full">
+                <div
+                  data-jacket-float
+                  className="w-full will-change-transform"
+                  style={{
+                    filter: 'drop-shadow(0 28px 34px rgba(10, 18, 26, 0.55))',
+                  }}
+                >
+                  <img
+                    src="./images/jaqueta-softshell.png"
+                    alt="Jaqueta corporativa softshell grafite personalizada com a logo Ello Uniformes no peito"
+                    className="h-auto w-full object-contain"
+                    loading="eager"
+                  />
+                </div>
               </div>
             </div>
 
             <p
               data-jacket-type
-              className="font-editorial pointer-events-none absolute bottom-1 right-0 z-10 m-0 select-none bg-gradient-to-l from-white via-white/95 to-white/60 bg-clip-text text-right text-[clamp(2.2rem,9.6vw,3.1rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.015em] text-transparent"
+              className="font-editorial pointer-events-none absolute bottom-1 right-0 z-10 m-0 select-none bg-gradient-to-l from-white via-white/95 to-white/60 bg-clip-text text-right text-[clamp(2rem,9vw,3rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.015em] text-transparent"
             >
               Conforto real,
               <br />

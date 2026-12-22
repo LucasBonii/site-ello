@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../../data/brand';
+import { scrollToElementById } from '../../lib/motion';
 import { CloseIcon, MenuIcon } from '../ui/BrandIcons';
 
 const NAV_ITEMS = [
-  { to: '/#linhas', label: 'Linhas', isAnchor: true },
-  { to: '/#qualidade', label: 'Qualidade', isAnchor: true },
-  { to: '/atelie', label: 'Ateliê', isAnchor: false },
-  { to: '/contato', label: 'Contato', isAnchor: false },
+  { to: '/#linhas', hash: '#linhas', label: 'Linhas', isAnchor: true },
+  { to: '/#qualidade', hash: '#qualidade', label: 'Qualidade', isAnchor: true },
+  { to: '/atelie', hash: '', label: 'Ateliê', isAnchor: false },
+  { to: '/contato', hash: '', label: 'Contato', isAnchor: false },
 ];
 
 export function Header() {
@@ -16,6 +17,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const location = useLocation();
+  const isLightPageTop = location.pathname === '/contato';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -62,13 +64,24 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const handleNavClick = (item: (typeof NAV_ITEMS)[number]) => {
+    setMenuOpen(false);
+    setHidden(false);
+    if (item.isAnchor && location.pathname === '/' && item.hash) {
+      const targetId = item.hash.replace('#', '');
+      window.setTimeout(() => {
+        scrollToElementById(targetId);
+      }, 20);
+    }
+  };
+
   return (
     <header
       onFocus={() => setHidden(false)}
       className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
         hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
       } ${
-        scrolled || menuOpen
+        scrolled || menuOpen || isLightPageTop
           ? 'border-b border-[var(--line-dark)] bg-[#0d0c0c]/95 backdrop-blur-md'
           : 'border-b-0 bg-gradient-to-b from-[#0d0c0c]/80 via-[#0d0c0c]/25 to-transparent'
       }`}
@@ -77,6 +90,7 @@ export function Header() {
       <div className="site-container flex h-full items-center justify-between gap-4">
         <Link
           to="/"
+          onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center no-underline"
           aria-label="Ello Uniformes — Início"
         >
@@ -93,7 +107,8 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="text-sm font-medium text-[var(--ink-light)]/80 no-underline transition-colors duration-150 hover:text-white"
+                onClick={() => handleNavClick(item)}
+                className="text-sm font-medium text-[var(--ink-light)]/85 no-underline transition-colors duration-150 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -101,11 +116,12 @@ export function Header() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={() => handleNavClick(item)}
                 className={({ isActive }) =>
                   `text-sm font-medium no-underline transition-colors duration-150 ${
                     isActive
                       ? 'text-[var(--accent)]'
-                      : 'text-[var(--ink-light)]/80 hover:text-white'
+                      : 'text-[var(--ink-light)]/85 hover:text-white'
                   }`
                 }
               >
@@ -148,6 +164,7 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
+                onClick={() => handleNavClick(item)}
                 className="font-display border-b border-[var(--line-dark)] pb-3 text-3xl uppercase tracking-wide text-white no-underline"
               >
                 {item.label}
@@ -157,6 +174,7 @@ export function Header() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
               className="btn-press mt-2 inline-flex items-center justify-center bg-[var(--accent-action)] px-5 py-3.5 text-sm font-semibold text-white no-underline"
             >
               <span>Falar no WhatsApp</span>

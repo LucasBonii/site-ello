@@ -150,7 +150,7 @@
   animation: tooltip-pop 200ms var(--ease-out) both;
 }
 
-/* Transição suave ao trocar de página */
+/* Transição suave ao trocar de página (sem manter transform no final para não quebrar position: fixed) */
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -158,12 +158,21 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .page-transition-enter {
-  animation: page-enter 0.52s var(--ease-out) both;
+  animation: page-enter 0.48s var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter,
+  .route-progress-bar,
+  .hotspot-ring,
+  .tooltip-pop {
+    animation: none !important;
+  }
 }
 
 @keyframes route-bar {

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { UNIFORM_LINES, buildWhatsAppUrl } from '../data/brand';
-import { gsap } from '../lib/motion';
+import { gsap, startSmoothScroll, stopSmoothScroll } from '../lib/motion';
 import { WhatsAppComposer } from '../components/ui/WhatsAppComposer';
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from '../components/ui/BrandIcons';
 
@@ -67,8 +68,16 @@ export function LineDetailPage() {
       }
     };
 
+    stopSmoothScroll();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      startSmoothScroll();
+    };
   }, [lightboxIndex, line]);
 
   if (!line) {
@@ -314,73 +323,76 @@ export function LineDetailPage() {
         </div>
       </section>
 
-      {/* Lightbox limpo e acessível */}
-      {activePhoto && lightboxIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Visualização ampliada: ${activePhoto.caption}`}
-          onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-[90] flex items-center justify-center overscroll-contain bg-black/90 p-4 backdrop-blur-sm sm:p-8"
-        >
+      {/* Lightbox limpo e acessível via Portal no body para manter position: fixed real */}
+      {activePhoto &&
+        lightboxIndex !== null &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92dvh] w-full max-w-[920px] flex-col border border-[var(--line-dark)] bg-[#0d0c0c]"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Visualização ampliada: ${activePhoto.caption}`}
+            onClick={() => setLightboxIndex(null)}
+            className="fixed inset-0 z-[110] flex items-center justify-center overscroll-contain bg-black/90 p-4 backdrop-blur-sm sm:p-8"
           >
-            <div className="flex items-center justify-end border-b border-[var(--line-dark)] px-4 py-3 sm:px-5">
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label="Fechar visualização ampliada"
-                className="btn-press inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-transparent text-white hover:border-white/40 hover:bg-white/10"
-              >
-                <CloseIcon className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0909] p-3 sm:p-5">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                className="max-h-[68dvh] w-auto max-w-full object-contain"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-dark)] px-4 py-3 sm:px-5">
-              <p className="m-0 text-xs text-[var(--ink-light)] sm:text-sm">
-                {activePhoto.caption}
-              </p>
-
-              <div className="flex items-center gap-2">
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[92dvh] w-full max-w-[920px] flex-col border border-[var(--line-dark)] bg-[#0d0c0c]"
+            >
+              <div className="flex items-center justify-end border-b border-[var(--line-dark)] px-4 py-3 sm:px-5">
                 <button
                   type="button"
-                  onClick={() =>
-                    setLightboxIndex((prev) =>
-                      prev === null ? null : (prev - 1 + line.gallery.length) % line.gallery.length
-                    )
-                  }
-                  aria-label="Foto anterior"
-                  className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-[#141313] text-white hover:border-white/40"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Fechar visualização ampliada"
+                  className="btn-press inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-transparent text-white hover:border-white/40 hover:bg-white/10"
                 >
-                  <ArrowLeftIcon className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxIndex((prev) =>
-                      prev === null ? null : (prev + 1) % line.gallery.length
-                    )
-                  }
-                  aria-label="Próxima foto"
-                  className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-[#141313] text-white hover:border-white/40"
-                >
-                  <ArrowRightIcon className="h-4 w-4" />
+                  <CloseIcon className="h-4 w-4" />
                 </button>
               </div>
+
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0909] p-3 sm:p-5">
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  className="max-h-[68dvh] w-auto max-w-full object-contain"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-dark)] px-4 py-3 sm:px-5">
+                <p className="m-0 text-xs text-[var(--ink-light)] sm:text-sm">
+                  {activePhoto.caption}
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex((prev) =>
+                        prev === null ? null : (prev - 1 + line.gallery.length) % line.gallery.length
+                      )
+                    }
+                    aria-label="Foto anterior"
+                    className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-[#141313] text-white hover:border-white/40"
+                  >
+                    <ArrowLeftIcon className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex((prev) =>
+                        prev === null ? null : (prev + 1) % line.gallery.length
+                      )
+                    }
+                    aria-label="Próxima foto"
+                    className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--line-dark)] bg-[#141313] text-white hover:border-white/40"
+                  >
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

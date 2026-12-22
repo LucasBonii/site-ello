@@ -64,7 +64,33 @@ const HOTSPOTS: PoloHotspot[] = [
 
 export function GarmentAnatomySection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+
+  const activeId = pinnedId ?? hoveredId;
+  const activeSpot = HOTSPOTS.find((s) => s.id === activeId) ?? null;
+
+  useEffect(() => {
+    if (!pinnedId) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (stageRef.current && !stageRef.current.contains(e.target as Node)) {
+        setPinnedId(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPinnedId(null);
+        setHoveredId(null);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [pinnedId]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -181,9 +207,12 @@ export function GarmentAnatomySection() {
 
           <div className="order-1 md:col-span-2 lg:order-2 lg:col-span-6">
             <div
+              ref={stageRef}
               data-polo-stage
               className="relative mx-auto aspect-square w-full max-w-[520px]"
-              onMouseLeave={() => setHoveredId(null)}
+              onPointerLeave={(e) => {
+                if (e.pointerType === 'mouse') setHoveredId(null);
+              }}
             >
               <img
                 src="./images/anatomy-polo-dark.jpg"
@@ -199,7 +228,7 @@ export function GarmentAnatomySection() {
 
               {/* Pontos interativos com card flutuante + seta apontando ao ponto */}
               {HOTSPOTS.map((spot) => {
-                const isOpen = hoveredId === spot.id;
+                const isOpen = activeId === spot.id;
                 return (
                   <div
                     key={spot.id}
@@ -210,11 +239,19 @@ export function GarmentAnatomySection() {
                       type="button"
                       aria-label={`Ver detalhe: ${spot.title}`}
                       aria-expanded={isOpen}
-                      onMouseEnter={() => setHoveredId(spot.id)}
-                      onFocus={() => setHoveredId(spot.id)}
-                      onBlur={() => setHoveredId(null)}
-                      onClick={() => setHoveredId((prev) => (prev === spot.id ? null : spot.id))}
-                      className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0"
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === 'mouse') setHoveredId(spot.id);
+                      }}
+                      onPointerLeave={(e) => {
+                        if (e.pointerType === 'mouse') {
+                          setHoveredId((prev) => (prev === spot.id ? null : prev));
+                        }
+                      }}
+                      onClick={() => {
+                        setPinnedId((prev) => (prev === spot.id ? null : spot.id));
+                        setHoveredId(null);
+                      }}
+                      className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0"
                     >
                       <span
                         aria-hidden="true"
@@ -230,10 +267,11 @@ export function GarmentAnatomySection() {
                       />
                     </button>
 
+                    {/* Tooltip lateral em telas sm+ */}
                     {isOpen && (
                       <div
                         role="tooltip"
-                        className={`tooltip-pop absolute top-1/2 z-30 flex w-[230px] -translate-y-1/2 items-center gap-3 border border-white/20 bg-[#0d0c0c]/95 p-2.5 shadow-2xl backdrop-blur-sm ${
+                        className={`tooltip-pop absolute top-1/2 z-30 hidden w-[230px] -translate-y-1/2 items-center gap-3 border border-white/20 bg-[#0d0c0c]/95 p-2.5 shadow-2xl backdrop-blur-sm sm:flex ${
                           spot.align === 'right'
                             ? 'left-full ml-3'
                             : 'right-full mr-3'
@@ -248,15 +286,18 @@ export function GarmentAnatomySection() {
                               : '-right-[6px] border-r border-t'
                           }`}
                         />
-                        <div
-                          className="h-14 w-14 shrink-0 overflow-hidden bg-[#1a1919]"
-                          style={{
-                            backgroundImage: `url('${spot.zoomImage}')`,
-                            backgroundPosition: spot.zoomPosition,
-                            backgroundSize: spot.isMacro ? '140%' : '320%',
-                            backgroundRepeat: 'no-repeat',
-                          }}
-                        />
+                        <div className="h-14 w-14 shrink-0 overflow-hidden bg-[#1a1919]">
+                          <img
+                            src={spot.zoomImage}
+                            alt=""
+                            aria-hidden="true"
+                            className="h-full w-full object-cover"
+                            style={{
+                              objectPosition: spot.zoomPosition,
+                              transform: spot.isMacro ? 'scale(1.12)' : 'scale(2.1)',
+                            }}
+                          />
+                        </div>
                         <div className="min-w-0">
                           <p className="m-0 text-xs font-bold leading-snug text-white">
                             {spot.title}
@@ -270,6 +311,35 @@ export function GarmentAnatomySection() {
                   </div>
                 );
               })}
+
+              {/* Card flutuante centralizado no mobile (< sm) para nunca cortar nas bordas */}
+              {activeSpot && (
+                <div
+                  role="tooltip"
+                  className="tooltip-pop absolute inset-x-1 bottom-2 z-30 flex items-center gap-3 border border-white/25 bg-[#0d0c0c]/95 p-3 shadow-2xl backdrop-blur-sm sm:hidden"
+                >
+                  <div className="h-14 w-14 shrink-0 overflow-hidden bg-[#1a1919]">
+                    <img
+                      src={activeSpot.zoomImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-full w-full object-cover"
+                      style={{
+                        objectPosition: activeSpot.zoomPosition,
+                        transform: activeSpot.isMacro ? 'scale(1.12)' : 'scale(2.1)',
+                      }}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="m-0 text-xs font-bold leading-snug text-white">
+                      {activeSpot.title}
+                    </p>
+                    <p className="m-0 mt-1 text-[11px] leading-snug text-[var(--ink-light-muted)]">
+                      {activeSpot.description}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

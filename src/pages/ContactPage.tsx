@@ -35,8 +35,8 @@ export function ContactPage() {
               <span>{BRAND.instagramHandle}</span>
             </a>
 
-            <div className="mt-2 border-t border-[var(--line-light)] pt-5">
-              <p className="m-0 inline-flex items-start gap-2 text-sm leading-[1.55] text-[var(--ink-dark-muted)]">
+            <div className="mt-2 flex flex-col items-start border-t border-[var(--line-light)] pt-5">
+              <p className="m-0 flex items-start gap-2 text-sm leading-[1.55] text-[var(--ink-dark-muted)]">
                 <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-action)]" />
                 <span>
                   <strong className="font-semibold text-[var(--ink-dark)]">

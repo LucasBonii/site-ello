@@ -1,11 +1,19 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BRAND, UNIFORM_LINES, buildWhatsAppUrl } from '../../data/brand';
+import { scrollToElementById, scrollToTopSmooth } from '../../lib/motion';
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const location = useLocation();
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTopSmooth();
+  };
+
+  const handleAnchorClick = (hashId: string) => {
+    if (location.pathname === '/') {
+      window.setTimeout(() => scrollToElementById(hashId), 20);
+    }
   };
 
   return (
@@ -81,6 +89,7 @@ export function Footer() {
             <li>
               <Link
                 to="/#localizacao"
+                onClick={() => handleAnchorClick('localizacao')}
                 className="text-sm text-[var(--ink-light)]/85 no-underline transition-colors hover:text-white"
               >
                 Localização
@@ -97,6 +106,7 @@ export function Footer() {
             <li>
               <Link
                 to="/#duvidas"
+                onClick={() => handleAnchorClick('duvidas')}
                 className="text-sm text-[var(--ink-light)]/85 no-underline transition-colors hover:text-white"
               >
                 Perguntas frequentes
