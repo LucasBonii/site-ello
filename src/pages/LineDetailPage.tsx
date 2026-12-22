@@ -3,13 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { UNIFORM_LINES, buildWhatsAppUrl } from '../data/brand';
 import { gsap } from '../lib/motion';
 import { WhatsAppComposer } from '../components/ui/WhatsAppComposer';
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  CloseIcon,
-  ExpandIcon,
-} from '../components/ui/BrandIcons';
+import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from '../components/ui/BrandIcons';
 
 export function LineDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -25,14 +19,17 @@ export function LineDetailPage() {
     const el = pageRef.current;
     if (!el || !line) return;
 
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '[data-gallery-card]',
-        { y: 20, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
+          duration: 0.7,
           ease: 'power3.out',
           stagger: 0.08,
           scrollTrigger: { trigger: '[data-gallery-section]', start: 'top 86%', once: true },
@@ -40,27 +37,15 @@ export function LineDetailPage() {
       );
 
       gsap.fromTo(
-        '[data-spec-cell]',
-        { y: 18, opacity: 0 },
+        '[data-details-band]',
+        { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.68,
+          duration: 0.72,
           ease: 'power3.out',
-          stagger: 0.07,
-          scrollTrigger: { trigger: '[data-details-section]', start: 'top 84%', once: true },
-        }
-      );
-
-      gsap.fromTo(
-        '[data-dossier-panel]',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.76,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '[data-details-section]', start: 'top 82%', once: true },
+          stagger: 0.1,
+          scrollTrigger: { trigger: '[data-details-section]', start: 'top 85%', once: true },
         }
       );
     }, el);
@@ -95,7 +80,7 @@ export function LineDetailPage() {
 
   return (
     <div ref={pageRef} className="overflow-x-clip">
-      {/* Seção 1: Hero da linha */}
+      {/* Seção 1: Hero da linha com foto editorial original */}
       <section className="bg-[#0d0c0c] pb-16 pt-[calc(var(--header-height)+2.5rem)] text-[var(--ink-light)] md:pb-24">
         <div className="site-container">
           <Link
@@ -146,7 +131,7 @@ export function LineDetailPage() {
         </div>
       </section>
 
-      {/* Nova Seção: Galeria de demonstração (carrossel swipe no mobile, grade 4 colunas no desktop) */}
+      {/* Galeria limpa de referências visuais (fotos sem badges ou ícones sobrepostos) */}
       <section
         data-gallery-section
         aria-label={`Exemplos visuais da linha ${line.title}`}
@@ -154,170 +139,142 @@ export function LineDetailPage() {
       >
         <div className="site-container">
           <div className="mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="font-display m-0 text-[clamp(2rem,3.6vw,3rem)] uppercase leading-[1.18] text-white">
-                Referências visuais
-              </h2>
-            </div>
+            <h2 className="font-display m-0 text-[clamp(2rem,3.6vw,3rem)] uppercase leading-[1.18] text-white">
+              Referências visuais
+            </h2>
 
             <p className="m-0 max-w-[40ch] text-xs leading-[1.6] text-[var(--ink-light-muted)] md:text-right">
-              Imagens ilustrativas de demonstração · Personalizamos cores, tecidos e bordados sob
-              medida.
+              Imagens ilustrativas de demonstração · Cores, tecidos e bordados sob medida.
             </p>
           </div>
 
-          {/* Carrossel horizontal com snap no mobile, grade 4 colunas a partir de md */}
-          <div className="-mx-[var(--container-pad)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--container-pad)] pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
-            {line.gallery.map((photo, index) => {
-              const num = String(index + 1).padStart(2, '0');
-              return (
-                <article
-                  key={photo.id}
-                  data-gallery-card
-                  className="group w-[78vw] max-w-[310px] shrink-0 snap-start md:w-auto md:max-w-none"
+          <div className="-mx-[var(--container-pad)] flex snap-x snap-mandatory scroll-px-[var(--container-pad)] gap-4 overflow-x-auto px-[var(--container-pad)] pb-3 after:block after:w-[calc(var(--container-pad)-1rem)] after:shrink-0 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:after:hidden lg:grid-cols-4">
+            {line.gallery.map((photo, index) => (
+              <article
+                key={photo.id}
+                data-gallery-card
+                className="group w-[76vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(index)}
+                  aria-label={`Ampliar foto: ${photo.caption}`}
+                  className="block aspect-[3/4] w-full cursor-zoom-in overflow-hidden border-0 bg-[#0d0c0c] p-0 text-left outline -outline-offset-1 outline-white/10 focus-visible:outline-2 focus-visible:outline-[var(--focus-ring-dark)]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(index)}
-                    aria-label={`Ampliar foto ${num}: ${photo.caption}`}
-                    className="relative block aspect-[3/4] w-full cursor-pointer overflow-hidden border-0 bg-[#0d0c0c] p-0 text-left outline -outline-offset-1 outline-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--focus-ring-dark)]"
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      loading="lazy"
-                    />
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </button>
 
-                    <span className="absolute left-3 top-3 bg-[#0d0c0c]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-                      {photo.tag}
-                    </span>
-
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center bg-[#0d0c0c]/80 text-white/90 transition-colors group-hover:bg-[var(--accent-action)] group-hover:text-white"
-                    >
-                      <ExpandIcon className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
-
-                  <div className="mt-3 flex items-baseline gap-2.5">
-                    <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[var(--accent)]">
-                      {num}
-                    </span>
-                    <p className="m-0 text-xs leading-[1.45] text-[var(--ink-light-muted)]">
-                      {photo.caption}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+                <p className="m-0 mt-3 text-sm leading-[1.5] text-[var(--ink-light-muted)]">
+                  {photo.caption}
+                </p>
+              </article>
+            ))}
           </div>
 
-          <p className="m-0 mt-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--ink-light-muted)] md:hidden">
-            Deslize para explorar · Toque na foto para ampliar
+          <p className="m-0 mt-3 text-xs text-[var(--ink-light-muted)] md:hidden">
+            Deslize para ver mais · Toque na foto para ampliar
           </p>
         </div>
       </section>
 
-      {/* Seção 2 Redesenhada: Ficha técnica simétrica + Dossiê escuro */}
+      {/* Seção 2: Grid editorial suíço — zero cards, zero numeração, zero tags */}
       <section
         data-details-section
-        className="surface-light bg-[var(--bg-light)] py-16 text-[var(--ink-dark)] md:py-24"
+        className="surface-light bg-[var(--bg-light)] py-20 text-[var(--ink-dark)] md:py-28"
       >
         <div className="site-container">
-          {/* Cabeçalho unificado alinhando as 12 colunas */}
-          <div className="border-b border-[var(--line-light)] pb-6 md:pb-8">
-            <h2 className="font-display m-0 text-[clamp(2.2rem,3.8vw,3.4rem)] uppercase leading-[1.18] text-[var(--ink-dark)]">
-              Detalhes da linha
-            </h2>
-          </div>
+          {/* Faixa 1: Título + resumo à esquerda (4) / Especificações abertas em linhas à direita (8) */}
+          <div
+            data-details-band
+            className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-4">
+              <h2 className="font-display m-0 text-[clamp(2.2rem,3.8vw,3.4rem)] uppercase leading-[1.18] text-[var(--ink-dark)]">
+                Detalhes da linha
+              </h2>
+              <p className="m-0 mt-4 max-w-[34ch] text-[0.95rem] leading-[1.65] text-[var(--ink-dark-muted)]">
+                {line.summary}
+              </p>
 
-          {/* Corpo equilibrado 7 + 5 com mesma altura */}
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-            {/* Grade arquitetônica 2x2 */}
-            <dl className="m-0 grid grid-cols-1 border-l border-t border-[var(--line-light)] bg-white/80 sm:grid-cols-2 lg:col-span-7">
-              {line.details.map((row, index) => (
+              <a
+                href={buildWhatsAppUrl(
+                  `Olá, Ello Uniformes! Gostaria de consultar grade e tecidos da linha ${line.title}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-clean mt-7 text-sm text-[var(--ink-dark)] hover:text-[var(--accent-action)]"
+              >
+                <span>Consultar grade e tecidos</span>
+              </a>
+            </div>
+
+            <dl className="m-0 border-t border-[var(--line-light)] lg:col-span-8">
+              {line.details.map((row) => (
                 <div
                   key={row.label}
-                  data-spec-cell
-                  className="flex flex-col justify-between gap-4 border-b border-r border-[var(--line-light)] p-6 md:p-7"
+                  className="grid grid-cols-1 gap-1.5 border-b border-[var(--line-light)] py-5 sm:grid-cols-12 sm:items-baseline sm:gap-8"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold tabular-nums tracking-[0.08em] text-[var(--accent-action)]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span aria-hidden="true" className="h-px flex-1 bg-[var(--line-light)]" />
-                  </div>
-
-                  <div>
-                    <dt className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--ink-dark)]">
-                      {row.label}
-                    </dt>
-                    <dd className="m-0 mt-2 text-[0.95rem] leading-[1.6] text-[var(--ink-dark-muted)]">
-                      {row.value}
-                    </dd>
-                  </div>
+                  <dt className="text-sm font-semibold text-[var(--ink-dark)] sm:col-span-4">
+                    {row.label}
+                  </dt>
+                  <dd className="m-0 text-[0.95rem] leading-[1.6] text-[var(--ink-dark-muted)] sm:col-span-8">
+                    {row.value}
+                  </dd>
                 </div>
               ))}
             </dl>
+          </div>
 
-            {/* Painel dossiê escuro de alto contraste */}
-            <aside
-              data-dossier-panel
-              className="relative flex flex-col justify-between border border-[#141313] bg-[#141313] p-7 text-[var(--ink-light)] md:p-8 lg:col-span-5"
-            >
-              <div className="flex flex-col gap-7">
-                <div>
-                  <h3 className="m-0 text-xs font-bold uppercase tracking-[0.12em] text-white">
-                    Peças trabalhadas
-                  </h3>
-                  <ul className="m-0 mt-4 list-none border-t border-[var(--line-dark)] p-0">
-                    {line.pieces.map((piece, index) => (
-                      <li
-                        key={piece}
-                        className="flex items-baseline justify-between gap-4 border-b border-[var(--line-dark)] py-3 text-sm leading-[1.45] text-[var(--ink-light)]/90"
-                      >
-                        <span>{piece}</span>
-                        <span className="shrink-0 text-[11px] font-medium tabular-nums text-[var(--ink-light-muted)]">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          {/* Faixa 2: Peças trabalhadas e aplicações em colunas abertas */}
+          <div
+            data-details-band
+            className="mt-14 grid grid-cols-1 gap-10 border-t border-[var(--line-light)] pt-12 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-4">
+              <h3 className="m-0 text-xl font-bold text-[var(--ink-dark)]">
+                Peças e aplicações
+              </h3>
+              <p className="m-0 mt-2.5 max-w-[32ch] text-[0.95rem] leading-[1.6] text-[var(--ink-dark-muted)]">
+                Confeccionamos sob demanda ou pronta entrega conforme a rotina de cada equipe.
+              </p>
+            </div>
 
-                <div>
-                  <h3 className="m-0 text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-light-muted)]">
-                    Indicado para
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {line.applications.map((app) => (
-                      <span
-                        key={app}
-                        className="border border-[var(--line-dark)] bg-[#1b1919] px-2.5 py-1.5 text-xs leading-tight text-[var(--ink-light)]/90"
-                      >
-                        {app}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+            <div className="lg:col-span-4">
+              <h4 className="m-0 mb-4 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--ink-dark-muted)]">
+                Peças trabalhadas
+              </h4>
+              <ul className="m-0 list-none divide-y divide-[var(--line-light)] border-t border-[var(--line-light)] p-0">
+                {line.pieces.map((piece) => (
+                  <li
+                    key={piece}
+                    className="py-3 text-[0.95rem] leading-[1.5] text-[var(--ink-dark)]"
+                  >
+                    {piece}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div className="mt-8 border-t border-[var(--line-dark)] pt-5">
-                <a
-                  href={buildWhatsAppUrl(
-                    `Olá, Ello Uniformes! Gostaria de consultar grade e tecidos da linha ${line.title}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-white no-underline transition-colors hover:text-[var(--accent)]"
-                >
-                  <span>Consultar grade e tecidos</span>
-                  <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
-            </aside>
+            <div className="lg:col-span-4">
+              <h4 className="m-0 mb-4 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--ink-dark-muted)]">
+                Onde se aplica
+              </h4>
+              <ul className="m-0 list-none divide-y divide-[var(--line-light)] border-t border-[var(--line-light)] p-0">
+                {line.applications.map((app) => (
+                  <li
+                    key={app}
+                    className="py-3 text-[0.95rem] leading-[1.5] text-[var(--ink-dark-muted)]"
+                  >
+                    {app}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -351,38 +308,26 @@ export function LineDetailPage() {
                 className="group flex items-center justify-between gap-4 border-t border-[var(--line-dark)] pt-5 text-white no-underline hover:text-[var(--accent)]"
               >
                 <span className="text-lg font-bold">{item.title}</span>
-                <span className="text-xs font-medium tracking-[0.06em] tabular-nums text-[var(--ink-light-muted)] group-hover:text-[var(--accent)]">
-                  {item.index}
-                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Lightbox acessível */}
+      {/* Lightbox limpo e acessível */}
       {activePhoto && lightboxIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Visualização ampliada: ${activePhoto.caption}`}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm overscroll-contain sm:p-8"
+          className="fixed inset-0 z-[90] flex items-center justify-center overscroll-contain bg-black/90 p-4 backdrop-blur-sm sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[92dvh] w-full max-w-[920px] flex-col border border-[var(--line-dark)] bg-[#0d0c0c]"
           >
-            {/* Topo do lightbox */}
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--line-dark)] px-4 py-3 sm:px-5">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink-light-muted)]">
-                <span className="tabular-nums text-[var(--accent)]">
-                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(line.gallery.length).padStart(2, '0')}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="text-white">{activePhoto.tag}</span>
-              </div>
-
+            <div className="flex items-center justify-end border-b border-[var(--line-dark)] px-4 py-3 sm:px-5">
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
@@ -393,7 +338,6 @@ export function LineDetailPage() {
               </button>
             </div>
 
-            {/* Imagem */}
             <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#0a0909] p-3 sm:p-5">
               <img
                 src={activePhoto.src}
@@ -402,7 +346,6 @@ export function LineDetailPage() {
               />
             </div>
 
-            {/* Legenda e navegação */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-dark)] px-4 py-3 sm:px-5">
               <p className="m-0 text-xs text-[var(--ink-light)] sm:text-sm">
                 {activePhoto.caption}

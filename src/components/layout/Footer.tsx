@@ -165,7 +165,7 @@ export function Footer() {
           />
         </svg>
 
-        <div className="relative z-10 mx-auto w-full max-w-[800px] px-4 sm:px-6">
+        <div className="relative z-10 mx-auto w-full max-w-[800px] px-5 sm:px-6">
           <img
             src="./images/footer-contours.png"
             alt="Ilustração em contornos com fita métrica, carretel, tesoura, máquina de costura e botão sobre linha de costura"
