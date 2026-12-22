@@ -70,7 +70,7 @@ export function Header() {
       } ${
         scrolled || menuOpen
           ? 'border-b border-[var(--line-dark)] bg-[#0d0c0c]/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-gradient-to-b from-[#0d0c0c]/85 to-transparent'
+          : 'border-b-0 bg-gradient-to-b from-[#0d0c0c]/80 via-[#0d0c0c]/25 to-transparent'
       }`}
       style={{ height: 'var(--header-height)' }}
     >
